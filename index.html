@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Hardware</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz de Arquitetura Computacional</h1>
+        <h3>Feito por Oscar - 1ADSB</h3>
+        
+        <div id="quiz">
+            <div id="iniciar">
+                <button onclick="iniciar()">Iniciar Quiz</button>
+            </div>
+
+            <div class="numero" id="numero" style="display: none;">Pergunta x/6</div>
+
+            <div class="pergunta" id="pergunta0" style="display: none;">
+                <div class="texto">Qual componente é responsável por buscar, interpretar e executar instruções de um programa?</div>
+                <div class="alternativas">
+                    <div id="p0r0" class="alt" onclick="verificar(0, 0)">RAM</div>
+                    <div id="p0r1" class="alt" onclick="verificar(1, 0)">ULA</div>
+                    <div id="p0r2" class="alt" onclick="verificar(2, 0)">CPU</div>
+                    <div id="p0r3" class="alt" onclick="verificar(3, 0)">Flash</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta1" style="display: none;">
+                <div class="texto">Em um cálculo como 25 + 17, qual parte do processador realiza efetivamente a operação matemática?</div>
+                <div class="alternativas">
+                    <div id="p1r0" class="alt" onclick="verificar(0, 1)">ROM</div>
+                    <div id="p1r1" class="alt" onclick="verificar(1, 1)">ULA</div>
+                    <div id="p1r2" class="alt" onclick="verificar(2, 1)">DMA</div>
+                    <div id="p1r3" class="alt" onclick="verificar(3, 1)">Address Bus</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta2" style="display: none;">
+                <div class="texto">Qual elemento armazena temporariamente valores e instruções que estão sendo usados imediatamente pelo processador?</div>
+                <div class="alternativas">
+                    <div id="p2r0" class="alt" onclick="verificar(0, 2)">Registradores</div>
+                    <div id="p2r1" class="alt" onclick="verificar(1, 2)">Memória de massa</div>
+                    <div id="p2r2" class="alt" onclick="verificar(2, 2)">ROM</div>
+                    <div id="p2r3" class="alt" onclick="verificar(3, 2)">Flash</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta3" style="display: none;">
+                <div class="texto">Ao abrir um navegador e carregar várias abas, qual memória guarda temporariamente esses dados para acesso rápido?</div>
+                <div class="alternativas">
+                    <div id="p3r0" class="alt" onclick="verificar(0, 3)">ROM</div>
+                    <div id="p3r1" class="alt" onclick="verificar(1, 3)">Flash</div>
+                    <div id="p3r2" class="alt" onclick="verificar(2, 3)">RAM</div>
+                    <div id="p3r3" class="alt" onclick="verificar(3, 3)">Eprom</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta4" style="display: none;">
+                <div class="texto">Qual memória normalmente contém as instruções básicas necessárias para iniciar o computador?</div>
+                <div class="alternativas">
+                    <div id="p4r0" class="alt" onclick="verificar(0, 4)">RAM</div>
+                    <div id="p4r1" class="alt" onclick="verificar(1, 4)">ROM</div>
+                    <div id="p4r2" class="alt" onclick="verificar(2, 4)">Registradores</div>
+                    <div id="p4r3" class="alt" onclick="verificar(3, 4)">Memória de massa</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta5" style="display: none;">
+                <div class="texto">Qual tecnologia de armazenamento pode ser apagada utilizando radiação ultravioleta antes de ser reprogramada?</div>
+                <div class="alternativas">
+                    <div id="p5r0" class="alt" onclick="verificar(0, 5)">RAM</div>
+                    <div id="p5r1" class="alt" onclick="verificar(1, 5)">Flash</div>
+                    <div id="p5r2" class="alt" onclick="verificar(2, 5)">Eprom</div>
+                    <div id="p5r3" class="alt" onclick="verificar(3, 5)">Cache</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta6" style="display: none;">
+                <div class="texto">Pendrives e cartões SD utilizam predominantemente qual tecnologia de memória?</div>
+                <div class="alternativas">
+                    <div id="p6r0" class="alt" onclick="verificar(0, 6)">Flash</div>
+                    <div id="p6r1" class="alt" onclick="verificar(1, 6)">ROM</div>
+                    <div id="p6r2" class="alt" onclick="verificar(2, 6)">RAM</div>
+                    <div id="p6r3" class="alt" onclick="verificar(3, 6)">Registradores</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta7" style="display: none;">
+                <div class="texto">HDs e SSDs pertencem a qual categoria de armazenamento?</div>
+                <div class="alternativas">
+                    <div id="p7r0" class="alt" onclick="verificar(0, 7)">Cache</div>
+                    <div id="p7r1" class="alt" onclick="verificar(1, 7)">Registradores</div>
+                    <div id="p7r2" class="alt" onclick="verificar(2, 7)">Memória de massa</div>
+                    <div id="p7r3" class="alt" onclick="verificar(3, 7)">RAM</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta8" style="display: none;">
+                <div class="texto">Qual mecanismo permite que periféricos transfiram dados diretamente para a memória sem depender continuamente do processador?</div>
+                <div class="alternativas">
+                    <div id="p8r0" class="alt" onclick="verificar(0, 8)">DMA</div>
+                    <div id="p8r1" class="alt" onclick="verificar(1, 8)">ULA</div>
+                    <div id="p8r2" class="alt" onclick="verificar(2, 8)">ROM</div>
+                    <div id="p8r3" class="alt" onclick="verificar(3, 8)">Flash</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta9" style="display: none;">
+                <div class="texto">Qual sinal eletrônico é utilizado para ativar um dispositivo específico conectado ao sistema?</div>
+                <div class="alternativas">
+                    <div id="p9r0" class="alt" onclick="verificar(0, 9)">DMA</div>
+                    <div id="p9r1" class="alt" onclick="verificar(1, 9)">Data Bus</div>
+                    <div id="p9r2" class="alt" onclick="verificar(2, 9)">Address Bus</div>
+                    <div id="p9r3" class="alt" onclick="verificar(3, 9)">CS (Chip Select)</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta10" style="display: none;">
+                <div class="texto">Qual barramento informa ao sistema a localização exata onde um dado deve ser lido ou gravado?</div>
+                <div class="alternativas">
+                    <div id="p10r0" class="alt" onclick="verificar(0, 10)">Data Bus</div>
+                    <div id="p10r1" class="alt" onclick="verificar(1, 10)">Address Bus</div>
+                    <div id="p10r2" class="alt" onclick="verificar(2, 10)">DMA</div>
+                    <div id="p10r3" class="alt" onclick="verificar(3, 10)">CS (Chip Select)</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta11" style="display: none;">
+                <div class="texto">Qual barramento é responsável por transportar as informações propriamente ditas entre os componentes?</div>
+                <div class="alternativas">
+                    <div id="p11r0" class="alt" onclick="verificar(0, 11)">Address Bus</div>
+                    <div id="p11r1" class="alt" onclick="verificar(1, 11)">DMA</div>
+                    <div id="p11r2" class="alt" onclick="verificar(2, 11)">Data Bus</div>
+                    <div id="p11r3" class="alt" onclick="verificar(3, 11)">ROM</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta12" style="display: none;">
+                <div class="texto">Qual linha de processadores da Intel costuma atender usuários intermediários, oferecendo bom equilíbrio entre desempenho e custo?</div>
+                <div class="alternativas">
+                    <div id="p12r0" class="alt" onclick="verificar(0, 12)">Pentium</div>
+                    <div id="p12r1" class="alt" onclick="verificar(1, 12)">I3</div>
+                    <div id="p12r2" class="alt" onclick="verificar(2, 12)">I5</div>
+                    <div id="p12r3" class="alt" onclick="verificar(3, 12)">Xeon</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta13" style="display: none;">
+                <div class="texto">Qual linha da Intel geralmente possui mais desempenho e recursos que a linha I5?</div>
+                <div class="alternativas">
+                    <div id="p13r0" class="alt" onclick="verificar(0, 13)">I3</div>
+                    <div id="p13r1" class="alt" onclick="verificar(1, 13)">Pentium</div>
+                    <div id="p13r2" class="alt" onclick="verificar(2, 13)">Celeron</div>
+                    <div id="p13r3" class="alt" onclick="verificar(3, 13)">I7</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta14" style="display: none;">
+                <div class="texto">Um processador com exatamente dois núcleos físicos recebe qual denominação?</div>
+                <div class="alternativas">
+                    <div id="p14r0" class="alt" onclick="verificar(0, 14)">Quad Core</div>
+                    <div id="p14r1" class="alt" onclick="verificar(1, 14)">Dual Core</div>
+                    <div id="p14r2" class="alt" onclick="verificar(2, 14)">Octa Core</div>
+                    <div id="p14r3" class="alt" onclick="verificar(3, 14)">Hexa Core</div>
+                </div>
+            </div>
+
+            <div class="pergunta" id="pergunta15" style="display: none;">
+                <div class="texto">Um processador com quatro núcleos físicos recebe qual denominação?</div>
+                <div class="alternativas">
+                    <div id="p15r0" class="alt" onclick="verificar(0, 15)">Dual Core</div>
+                    <div id="p15r1" class="alt" onclick="verificar(1, 15)">Hexa Core</div>
+                    <div id="p15r2" class="alt" onclick="verificar(2, 15)">Quad Core</div>
+                    <div id="p15r3" class="alt" onclick="verificar(3, 15)">Octa Core</div>
+                </div>
+            </div>
+        </div>
+
+        <button id="proxima" style="display: none;" onclick="proxima()">Próxima Pergunta</button>
+        <div id="resultado" style="display: none;"></div>
+        <button id="reiniciar" style="display: none;" onclick="reiniciar()">Reiniciar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
